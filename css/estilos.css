@@ -1,0 +1,67 @@
+/* ======== ESTILOS GENERALES ======== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+/* ======== CONTENEDOR CENTRAL ======== */
+.contenedor {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ======== INPUTS ======== */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+/* ======== BOTONES ======== */
+button, a.boton {
+    display: inline-block;
+    width: 95%;
+    padding: 12px;
+    background: #ffffff;
+    color: #2575fc;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover, a.boton:hover {
+    background: #dfe6e9;
+}
+
+/* ======== MENSAJES ======== */
+#result {
+    margin-top: 15px;
+    font-size: 15px;
+    color: yellow;
+}
