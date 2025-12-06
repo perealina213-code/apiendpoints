@@ -1,24 +1,47 @@
 <?php
+
 header("Content-Type: application/json");
-include "conexion.php";
+header("Access-Control-Allow-Origin: *");
 
-$data = json_decode(file_get_contents("php://input"));
+$conexion = new mysqli("localhost", "root", "", "login_db");
 
-$username = $data->username;
-$password = $data->password;
+if ($conexion->connect_error) {
+    die(json_encode(["error" => "Error de conexión: " . $conexion->connect_error]));
+}
 
-$sql = "SELECT * FROM usuarios WHERE username='$username' LIMIT 1";
-$result = $conn->query($sql);
+// Leer el JSON recibido
+$inputJSON = file_get_contents("php://input");
+$datos = json_decode($inputJSON, true);
 
-if ($result->num_rows == 1) {
+$username = $datos['username'] ?? '';
+$password = $datos['password'] ?? '';
+
+$sql = "SELECT * FROM usuarios WHERE username = '$username'";
+$result = $conexion->query($sql);
+
+if ($result->num_rows > 0) {
     $user = $result->fetch_assoc();
 
-    if (password_verify($password, $user['password'])) {
-        echo json_encode(["status" => "success", "message" => "Autenticación exitosa"]);
+    if ($user["password"] === $password) {
+        echo json_encode([
+            "status" => "success",
+            "message" => "Login exitoso",
+            "user" => [
+                "id" => $user["id"],
+                "username" => $user["username"]
+            ]
+        ]);
     } else {
-        echo json_encode(["status" => "error", "message" => "Contraseña incorrecta"]);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Contraseña incorrecta"
+        ]);
     }
 } else {
-    echo json_encode(["status" => "error", "message" => "Usuario no encontrado"]);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Usuario no encontrado"
+    ]);
 }
+
 ?>

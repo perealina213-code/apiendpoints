@@ -1,13 +1,18 @@
 <?php
 header("Content-Type: application/json");
-include "conexion.php";
+
+// Conexión
+$conn = new mysqli("localhost", "root", "", "login_db");
 
 $data = json_decode(file_get_contents("php://input"));
 
 $username = $data->username;
-$password = password_hash($data->password, PASSWORD_BCRYPT);
+$password = $data->password;
+$correo = $data->correo;
+$celular = $data->celular;
 
-$sql = "INSERT INTO usuarios (username, password) VALUES ('$username', '$password')";
+$sql = "INSERT INTO usuarios (username, password, correo, celular)
+        VALUES ('$username', '$password', '$correo', '$celular')";
 
 if ($conn->query($sql)) {
     echo json_encode(["status" => "success", "message" => "Registro exitoso"]);
